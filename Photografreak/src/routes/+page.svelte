@@ -1,6 +1,6 @@
 <script>
-  /*import Home from "./routes/Home.svelte";
-  import Portfolio from "./routes/Portfolio.svelte";*/
+  /*import Home from "./routes/home";
+  import Portfolio from "./routes/portfolio";*/
 
   let username = $state('');
   let password = $state('');
@@ -16,6 +16,14 @@
   function register() {
     if (username && password) registered = true;
   }
+
+  /*
+  {#if currentTab === 'home'}
+      
+    
+{/if}
+*/
+  
 </script>
 
 <h1>Photografreak</h1>
@@ -37,15 +45,13 @@
     <button onclick={() => currentTab = 'portfolio'}>Portfolio</button>
     <button onclick={() => loggedIn = false}>Logout</button>
   </nav>
-<!--
-  <main>
-    {#if currentTab === 'home'}
-      <Home />
-    {:else}
-      <Portfolio />
-    {/if}
-  </main>
-  -->
-  
 {/if}
+
+
+
+  
+
+  
+  
+
 
