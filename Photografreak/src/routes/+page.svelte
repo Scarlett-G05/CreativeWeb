@@ -1,51 +1,47 @@
 <script>
-  /*import Home from "./routes/home";
-  import Portfolio from "./routes/portfolio";*/
-
   let username = $state('');
   let password = $state('');
   let loggedIn = $state(false);
-  let registered = $state(false);
-  let currentTab = $state('home');
- 
 
   function login() {
-    if (username && password) loggedIn = true;
+    if (username && password) {
+      loggedIn = true;
+    }
   }
 
   function register() {
-    if (username && password) registered = true;
+    if (username && password) {
+      alert('Registration successful!');
+    }
   }
-
-  /*
-  {#if currentTab === 'home'}
-      
-    
-{/if}
-*/
-  
 </script>
 
 <h1>Photografreak</h1>
 
 {#if !loggedIn}
   <div>
-    <input placeholder="Username" bind:value={username} /> 
-    <input placeholder="Password" bind:value={password} />
+    <input placeholder="Username" bind:value={username} />
+    <input placeholder="Password" type="password" bind:value={password} />
+
     <button onclick={login}>Login</button>
     <button onclick={register}>Register</button>
+
     <p>
-      Hello! This is my work so far, its very bare bones but I've made some drafts of what my website will look like and will start to work on the 
-      css and content from there. I'm also in the process of making a proper login system.
+      Hello! This is my work so far, it's very bare bones
+      but I've made some drafts of what my website will
+      look like.
     </p>
   </div>
 {:else}
   <nav>
-    <button onclick={() => currentTab = 'home'}>Home</button> | 
-    <button onclick={() => currentTab = 'portfolio'}>Portfolio</button>
-    <button onclick={() => loggedIn = false}>Logout</button>
+    <a href="/home">Home</a> |
+    <a href="/portfolio">Portfolio</a> |
+    <a href="/">Logout</a>
   </nav>
+
+  <p>Welcome, {username}!</p>
 {/if}
+
 
 
 
