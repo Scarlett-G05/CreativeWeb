@@ -1,15 +1,18 @@
 
 import { json } from '@sveltejs/kit';
 import { v2 as cloudinary } from 'cloudinary';
-import { env } from '$env/dynamic/private';
+import {
+    CLOUDINARY_CLOUD_NAME,
+    CLOUDINARY_API_KEY,
+    CLOUDINARY_API_SECRET
+} from '$app/env/private';
 import { Buffer } from 'node:buffer';
 
 cloudinary.config({
-    cloud_name: env.CLOUDINARY_CLOUD_NAME,
-    api_key: env.CLOUDINARY_API_KEY,
-    api_secret: env.CLOUDINARY_API_SECRET
+    cloud_name: CLOUDINARY_CLOUD_NAME,
+    api_key: CLOUDINARY_API_KEY,
+    api_secret: CLOUDINARY_API_SECRET
 });
-
 export async function POST({ request }) {
     try {
         // Get the uploaded photograph
@@ -48,14 +51,14 @@ export async function POST({ request }) {
 
         // Check Cloudinary credentials
         console.log({
-         cloudNameExists: !!env.CLOUDINARY_CLOUD_NAME,
-         apiKeyExists: !!env.CLOUDINARY_API_KEY,
-         apiSecretExists: !!env.CLOUDINARY_API_SECRET
+         cloudNameExists: !!CLOUDINARY_CLOUD_NAME,
+         apiKeyExists: !!CLOUDINARY_API_KEY,
+         apiSecretExists: !!CLOUDINARY_API_SECRET
         });
         if (
-            !env.CLOUDINARY_CLOUD_NAME ||
-            !env.CLOUDINARY_API_KEY ||
-            !env.CLOUDINARY_API_SECRET
+        !CLOUDINARY_CLOUD_NAME ||
+        !CLOUDINARY_API_KEY ||
+        !CLOUDINARY_API_SECRET
         ) {
             return json(
                 { error: 'Cloudinary is not configured.' },
