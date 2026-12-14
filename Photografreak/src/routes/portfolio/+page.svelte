@@ -1,5 +1,3 @@
-
-
 <script>
   let selectedFile = $state(null);
   let imageUrl = $state('');
@@ -49,7 +47,7 @@
 <h1>Photografreak - Portfolio</h1>
 
 <nav>
-  <a href="/">Login</a> |
+  <a href="/">Logout</a> |
   <a href="/home">Home</a>
 </nav>
 
@@ -78,7 +76,7 @@
   {/if}
 </section>
 
-<section class="gallery">
+<section>
   <h2>My Photography</h2>
 
   {#if imageUrl}
@@ -90,42 +88,5 @@
   {/if}
 </section>
 
-<style>
-  .upload-section {
-    margin: 30px 0;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-  }
 
-  button {
-    padding: 10px 20px;
-    margin: 10px;
-    cursor: pointer;
-    background: #222;
-    color: white;
-    border: none;
-    border-radius: 5px;
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .gallery {
-    margin-top: 30px;
-  }
-
-  .photo-card {
-    max-width: 400px;
-    margin-top: 15px;
-  }
-
-  .photo-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-</style>
 

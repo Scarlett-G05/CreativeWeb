@@ -36,7 +36,7 @@
   <nav>
     <a href="/home">Home</a> |
     <a href="/portfolio">Portfolio</a> |
-    <a href="/">Logout</a>
+    <button onclick={loggedIn = false}>Logout</button>
   </nav>
 
   <p>Welcome, {username}!</p>
