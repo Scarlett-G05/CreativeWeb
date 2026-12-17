@@ -14,8 +14,7 @@ cloudinary.config({
     api_secret: CLOUDINARY_API_SECRET
 });
 export async function POST({ request }) {
-    try {
-        // Get the uploaded photograph
+    try {        
         const formData = await request.formData();
         const file = formData.get('photo');
 
@@ -25,23 +24,18 @@ export async function POST({ request }) {
                 { status: 400 }
             );
         }
-
-        // Check file type
         const allowedTypes = [
             'image/jpeg',
             'image/png',
             'image/webp',
             'image/gif'
         ];
-
         if (!allowedTypes.includes(file.type)) {
             return json(
                 { error: 'Please upload a JPG, PNG, WEBP or GIF image.' },
                 { status: 400 }
             );
         }
-
-        // Maximum file size: 10MB
         if (file.size > 10 * 1024 * 1024) {
             return json(
                 { error: 'Image must be smaller than 10MB.' },
@@ -49,7 +43,6 @@ export async function POST({ request }) {
             );
         }
 
-        // Check Cloudinary credentials
         console.log({
          cloudNameExists: !!CLOUDINARY_CLOUD_NAME,
          apiKeyExists: !!CLOUDINARY_API_KEY,
@@ -66,10 +59,9 @@ export async function POST({ request }) {
             );
         }
 
-        // Convert the image into a buffer
         const buffer = Buffer.from(await file.arrayBuffer());
 
-        // Upload to Cloudinary
+        
         const result = await new Promise((resolve, reject) => {
             cloudinary.uploader.upload_stream(
                 {
